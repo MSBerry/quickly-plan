@@ -1,0 +1,158 @@
+.title-input {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-top: 12rpx;
+  padding: 12rpx 0;
+  border-bottom: 2rpx solid #f1f3f5;
+}
+.preset-hint {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+}
+
+.step-dots {
+  display: flex;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+.dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #dee2e6;
+  transition: all 0.3s ease;
+}
+.dot.active {
+  background: linear-gradient(135deg, #f4a575, #f7c19a);
+  transform: scale(1.25);
+  box-shadow: 0 2rpx 8rpx rgba(232, 145, 90, 0.42);
+}
+
+.q {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 28rpx;
+  text-align: center;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.option {
+  padding: 18rpx 36rpx;
+  background: #f1f3f5;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  transition: transform 0.1s;
+}
+.option:active {
+  transform: scale(0.96);
+}
+.option.active {
+  background: linear-gradient(135deg, #f4a575, #f7c19a);
+  color: #fff;
+  box-shadow: 0 4rpx 12rpx rgba(232, 145, 90, 0.32);
+}
+/* 科目按钮：默认带上 subject 主题色（淡），active 时统一变蜜桃橙 */
+.option.subj-math:not(.active)    { background: #e0eff8; color: #4a90c8; }
+.option.subj-chinese:not(.active) { background: #fbe6e6; color: #c97676; }
+.option.subj-english:not(.active) { background: #fbf2d2; color: #b89548; }
+.option.subj-science:not(.active) { background: #ece5f0; color: #8a7297; }
+.option.subj-other:not(.active)   { background: #ebe7e2; color: #8c857d; }
+
+.diff-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 24rpx 0;
+}
+.diff {
+  width: 96rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #f1f3f5;
+  font-size: 36rpx;
+  font-weight: 500;
+}
+.diff.active {
+  background: #f4a575;
+  color: #fff;
+}
+.center {
+  text-align: center;
+}
+
+.custom-row {
+  margin-top: 24rpx;
+}
+.custom-input {
+  padding: 20rpx;
+  background: #f1f3f5;
+  border-radius: 12rpx;
+}
+
+.picker {
+  padding: 24rpx;
+  background: #f1f3f5;
+  border-radius: 12rpx;
+  margin-top: 16rpx;
+  font-size: 30rpx;
+}
+.quick-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+.quick {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  background: #fff;
+  border: 2rpx solid #dee2e6;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+}
+.quick.active {
+  background: #f4a575;
+  color: #fff;
+  border-color: #f4a575;
+}
+
+.preview {
+  margin-top: 32rpx;
+  padding: 24rpx;
+  background: #fef2e6;
+  border-radius: 12rpx;
+}
+.preview-title {
+  font-weight: 500;
+  margin-bottom: 12rpx;
+  color: #5a3a32;
+}
+.preview-line {
+  font-size: 26rpx;
+  color: #c97650;
+  line-height: 1.8;
+}
+.preview-warn {
+  margin-top: 8rpx;
+  color: #c97676;
+  font-size: 26rpx;
+}
+
+.footer {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 32rpx;
+}
+.footer > view {
+  flex: 1;
+}
+.btn-primary.disabled {
+  background: #adb5bd;
+}

@@ -1,0 +1,80 @@
+<view wx:if="{{celebrating}}" class="celebrate-overlay">
+  <view class="celebrate-emoji">🎉</view>
+  <view class="celebrate-title">全部完成</view>
+  <view class="celebrate-text">当前的计划完成啦</view>
+  <view class="celebrate-text-2">你真棒！</view>
+</view>
+
+<view class="container" wx:if="{{hw}}">
+  <view class="hero">
+    <view class="hero-emoji">🍅</view>
+    <view class="hero-title">番茄都跑完啦</view>
+    <view class="hero-sub">{{hw.title}}</view>
+    <view class="hero-meta">{{hw.subject}} · 共完成 {{totalWorks}} 个番茄 · {{totalMin}} 分钟</view>
+  </view>
+
+  <view wx:if="{{!extending}}" class="card question">
+    <view class="q-title">计划完成了吗？</view>
+    <view class="q-desc muted">老实说就好，没完成可以再加时间</view>
+
+    <view class="big-actions">
+      <view class="big-btn done" bindtap="markDone">
+        <view class="big-emoji">✅</view>
+        <view class="big-label">完成了</view>
+        <view class="big-sub">收工，标记为已完成</view>
+      </view>
+      <view class="big-btn extend" bindtap="goExtend">
+        <view class="big-emoji">💪</view>
+        <view class="big-label">还没做完</view>
+        <view class="big-sub">分析一下，再加点时间</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{extending}}" class="card extend-form">
+    <view class="encourage-banner">
+      <view class="encourage-emoji">🌱</view>
+      <view class="encourage-body">
+        <view class="encourage-title">没关系，慢慢来</view>
+        <view class="encourage-sub">停下来想清楚原因，下次就知道怎么调整啦</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">是什么原因没做完？</view>
+      <view class="chips">
+        <view wx:for="{{reasonOptions}}" wx:key="*this"
+              class="chip {{reason === item ? 'active' : ''}}"
+              bindtap="pickReason" data-v="{{item}}">{{item}}</view>
+      </view>
+      <textarea wx:if="{{reason === '其他'}}"
+                class="reason-input"
+                model:value="{{customReason}}"
+                placeholder="说说具体情况"
+                maxlength="100"
+                auto-height />
+    </view>
+
+    <view class="section">
+      <view class="section-title">再补多少时间？</view>
+      <view class="chips">
+        <view wx:for="{{minuteOptions}}" wx:key="*this"
+              class="chip {{extraMinutes === item ? 'active' : ''}}"
+              bindtap="pickMinutes" data-v="{{item}}">{{item}} 分钟</view>
+      </view>
+      <input class="custom-input" type="number" placeholder="自定义分钟数"
+             value="{{customMinutes}}" bindinput="onCustomMinutes" />
+    </view>
+
+    <view wx:if="{{preview}}" class="preview">
+      <view class="preview-title">📅 新增计划预览</view>
+      <view class="preview-line">将再加 {{preview.totalWorks}} 个番茄（{{preview.totalWorkMin}} 分钟）</view>
+      <view class="preview-line">今天完成 · {{today}}</view>
+    </view>
+
+    <view class="form-actions">
+      <view class="btn-ghost" bindtap="backToQuestion">返回</view>
+      <view class="btn-primary {{!canSubmit ? 'disabled' : ''}}" bindtap="submit">生成新计划</view>
+    </view>
+  </view>
+</view>

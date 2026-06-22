@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>提示音预览</title>
+<style>
+  body {
+    margin: 0;
+    padding: 40px 24px;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3436;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 22px; margin-bottom: 8px; }
+  .desc { color: #868e96; margin-bottom: 32px; }
+  .item {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .scene {
+    font-size: 13px;
+    color: #4c6ef5;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .text {
+    font-size: 16px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  audio {
+    width: 100%;
+    height: 36px;
+  }
+  .footer {
+    margin-top: 32px;
+    padding: 20px;
+    background: #fff8e1;
+    border-radius: 12px;
+    color: #b08900;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+  <h1>🍅 番茄钟提示音</h1>
+  <div class="desc">微软晓晓神经网络语音 · 温柔女声 · 语速放慢 8%</div>
+
+  <div class="item">
+    <div class="scene">▷ 工作番茄完成 → 进入短休息</div>
+    <div class="text">番茄完成啦，休息一下，喝口水活动活动吧</div>
+    <audio controls src="work_to_break.mp3"></audio>
+  </div>
+
+  <div class="item">
+    <div class="scene">▷ 第 4 个番茄完成 → 进入长休息</div>
+    <div class="text">已经完成四个番茄了，真棒！长休息十五分钟，好好放松一下</div>
+    <audio controls src="work_to_long_break.mp3"></audio>
+  </div>
+
+  <div class="item">
+    <div class="scene">▷ 休息结束 → 开始下一个番茄</div>
+    <div class="text">休息时间结束啦，准备好开始下一个番茄了吗？</div>
+    <audio controls src="break_to_work.mp3"></audio>
+  </div>
+
+  <div class="item">
+    <div class="scene">▷ 番茄全跑完，待用户确认（在非详情页时）</div>
+    <div class="text">番茄都跑完啦，你的计划完成了吗</div>
+    <audio controls src="pomodoros_done.mp3"></audio>
+  </div>
+
+  <div class="item">
+    <div class="scene">▷ 用户确认整篇计划完成（复盘页点完成了）</div>
+    <div class="text">当前的计划完成啦，你真棒！</div>
+    <audio controls src="all_done.mp3"></audio>
+  </div>
+
+  <div class="item">
+    <div class="scene">▷ 复盘选"题目比预估难"</div>
+    <div class="text">你真是个不错的孩子呢！勇于思考挑战困难，那再花点时间攻克一下吧。</div>
+    <audio controls src="reason_too_hard.mp3"></audio>
+  </div>
+
+  <div class="item">
+    <div class="scene">▷ 复盘选"中途被打断了"</div>
+    <div class="text">是哪个小可爱打断了我们呢？下次执行计划前要想办法避免掉哦。</div>
+    <audio controls src="reason_interrupted.mp3"></audio>
+  </div>
+
+  <div class="item">
+    <div class="scene">▷ 复盘选"有题不会需要请教"</div>
+    <div class="text">没关系，友情小提示：下次我们先把所有题目过一遍，最后再多花点时间去思考不会的题目哦。现在快去请教爸爸妈妈吧！</div>
+    <audio controls src="reason_need_help.mp3"></audio>
+  </div>
+
+  <div class="item">
+    <div class="scene">▷ 复盘选"状态不好走神了"</div>
+    <div class="text">接下来得要认真点哦！</div>
+    <audio controls src="reason_distracted.mp3"></audio>
+  </div>
+
+  <div class="item">
+    <div class="scene">▷ 详情页点击"标记解决"</div>
+    <div class="text">说说你的原因，又是怎么解决的呢？</div>
+    <audio controls src="solved_prompt.mp3"></audio>
+  </div>
+
+  <div class="footer">
+    觉得 OK 就告诉我"听过了，集成到 app"，我马上把这 4 个音接到番茄钟切换逻辑里。<br><br>
+    想换：①更年轻的童声 ②男声 ③更慢/更快 ④文案要改 — 都说一声，我重新生成。
+  </div>
+</body>
+</html>

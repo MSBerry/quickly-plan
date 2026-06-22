@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="hint">选一个常做的计划，或自己写：</view>
+
+  <view class="preset-section">
+    <view class="preset-title math">🔢 数学</view>
+    <view class="chips">
+      <view class="chip math" bindtap="pickPreset" data-title="分层" data-subject="数学">分层</view>
+      <view class="chip math" bindtap="pickPreset" data-title="口算" data-subject="数学">口算</view>
+      <view class="chip math" bindtap="pickPreset" data-title="书写练习 0-9" data-subject="数学">书写练习 0-9</view>
+    </view>
+  </view>
+
+  <view class="preset-section">
+    <view class="preset-title chinese">📖 语文</view>
+    <view class="chips">
+      <view class="chip chinese" bindtap="pickPreset" data-title="生抄本" data-subject="语文">生抄本</view>
+      <view class="chip chinese" bindtap="pickPreset" data-title="预习" data-subject="语文">预习</view>
+      <view class="chip chinese" bindtap="pickPreset" data-title="阅读" data-subject="语文">阅读</view>
+      <view class="chip chinese" bindtap="pickPreset" data-title="作文" data-subject="语文">作文</view>
+    </view>
+  </view>
+
+  <view class="preset-section">
+    <view class="preset-title english">🔤 英语</view>
+    <view class="chips">
+      <view class="chip english" bindtap="pickPreset" data-title="一起作业" data-subject="英语">一起作业</view>
+      <view class="chip english" bindtap="pickPreset" data-title="英抄本" data-subject="英语">英抄本</view>
+    </view>
+  </view>
+
+  <view class="preset-section">
+    <view class="preset-title activity">⏱ 单纯计时</view>
+    <view class="chips">
+      <view class="chip activity" bindtap="pickPreset" data-title="休息" data-subject="活动">休息</view>
+      <view class="chip activity" bindtap="pickPreset" data-title="练静坐" data-subject="活动">练静坐</view>
+      <view class="chip activity" bindtap="pickPreset" data-title="做准备" data-subject="活动">做准备</view>
+    </view>
+  </view>
+
+  <view class="preset-section">
+    <view class="preset-title other">📝 其他（需选科目）</view>
+    <view class="chips">
+      <view class="chip other" bindtap="pickPreset" data-title="一张练习纸">一张练习纸</view>
+      <view class="chip other" bindtap="pickPreset" data-title="课作">课作</view>
+      <view class="chip other" bindtap="pickPreset" data-title="复习">复习</view>
+    </view>
+  </view>
+
+  <view class="divider"><text class="divider-text">或自己写一个</text></view>
+
+  <view class="card">
+    <textarea class="title-area"
+              model:value="{{text}}"
+              placeholder="点这里写计划内容"
+              auto-height
+              maxlength="80" />
+    <view class="char-count muted">{{text.length}} / 80</view>
+  </view>
+
+  <view class="footer">
+    <view class="btn-ghost" bindtap="cancel">取消</view>
+    <view class="btn-primary {{!text ? 'disabled' : ''}}" bindtap="confirm">下一步</view>
+  </view>
+
+  <view class="phase-tip muted">
+    💡 之后会增加"拍照识别"功能，对着文字拍一下就能自动填好标题
+  </view>
+</view>

@@ -1,0 +1,97 @@
+page {
+  background: linear-gradient(180deg, #fef8f3 0%, #faf3ed 50%, #f5eee9 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  color: #4a3a32;
+}
+
+.container {
+  padding: 24rpx;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(232, 145, 90, 0.08);
+  transition: transform 0.15s ease;
+}
+.card:active {
+  transform: scale(0.985);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #f4a575, #f7c19a);
+  color: #fff;
+  border-radius: 48rpx;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 30rpx;
+  font-weight: 500;
+  box-shadow: 0 6rpx 16rpx rgba(232, 145, 90, 0.32);
+  transition: transform 0.1s;
+}
+.btn-primary:active {
+  transform: scale(0.97);
+}
+.btn-primary[disabled],
+.btn-primary.disabled {
+  background: #d9cfc8;
+  color: #fff;
+  box-shadow: none;
+}
+
+.btn-ghost {
+  background: #fff;
+  color: #e8915a;
+  border: 2rpx solid #e8915a;
+  border-radius: 48rpx;
+  text-align: center;
+  padding: 22rpx 0;
+  transition: transform 0.1s;
+}
+.btn-ghost:active {
+  transform: scale(0.97);
+}
+
+.muted {
+  color: #8a7c74;
+  font-size: 24rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6rpx 18rpx;
+  border-radius: 24rpx;
+  background: #fbf2d2;
+  color: #b89548;
+  font-size: 22rpx;
+  margin-right: 8rpx;
+  font-weight: 500;
+}
+.tag-warn {
+  background: #fbe6e6;
+  color: #c97676;
+}
+.tag-done {
+  background: #e3efd9;
+  color: #6e9456;
+}
+
+/* Subject 主题色：马卡龙系，色相不同保留区分度 */
+.subj-math     { color: #4a90c8; background: #e0eff8; }   /* 天蓝 */
+.subj-chinese  { color: #c97676; background: #fbe6e6; }   /* 樱花粉 */
+.subj-english  { color: #b89548; background: #fbf2d2; }   /* 奶油黄 */
+.subj-science  { color: #8a7297; background: #ece5f0; }   /* 丁香紫 */
+.subj-other    { color: #8c857d; background: #ebe7e2; }   /* 暖灰 */
+.subj-activity { color: #6e9456; background: #e8f0e2; }   /* 抹茶（活动）*/
+
+.subj-bar-math     { background: linear-gradient(180deg, #7fc1f0, #a8d4f4); }
+.subj-bar-chinese  { background: linear-gradient(180deg, #f4a8a8, #f7c1c1); }
+.subj-bar-english  { background: linear-gradient(180deg, #f4d883, #f7e0a3); }
+.subj-bar-science  { background: linear-gradient(180deg, #c4b0d4, #d6c5e0); }
+.subj-bar-other    { background: linear-gradient(180deg, #b3aea7, #d0ccc6); }
+.subj-bar-activity { background: linear-gradient(180deg, #a8c89a, #c1d7b6); }

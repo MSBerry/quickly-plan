@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="card">
+    <view class="muted">计划内容</view>
+    <input class="title-input" model:value="{{title}}" placeholder="计划标题" />
+    <view wx:if="{{subjectPreset}}" class="muted preset-hint">科目：{{subject}}</view>
+  </view>
+
+  <view class="card">
+    <view class="step-dots">
+      <view class="dot active"></view>
+      <view wx:if="{{!subjectPreset}}" class="dot {{step >= 1 ? 'active' : ''}}"></view>
+    </view>
+
+    <block wx:if="{{step === 0}}">
+      <view class="q">📚 这是哪门科目的计划？</view>
+      <view class="options">
+        <view wx:for="{{subjectOptions}}" wx:key="*this"
+              class="option subj-{{subjectKeys[item]}} {{subject === item ? 'active' : ''}}"
+              bindtap="pickSubject" data-v="{{item}}">{{item}}</view>
+      </view>
+    </block>
+
+    <block wx:elif="{{step === 1}}">
+      <view class="q">⏰ 预估需要多少时间完成？</view>
+      <view class="options">
+        <view wx:for="{{minuteOptions}}" wx:key="*this"
+              class="option {{estimatedMinutes === item ? 'active' : ''}}"
+              bindtap="pickMinutes" data-v="{{item}}">{{item}} 分钟</view>
+      </view>
+      <view class="custom-row">
+        <input class="custom-input" type="number" placeholder="自定义分钟数（最多 3 位）"
+               model:value="{{customMinutes}}" bindinput="onCustomMin" maxlength="3" />
+      </view>
+
+      <view wx:if="{{preview}}" class="preview">
+        <view class="preview-title">📅 计划预览</view>
+        <view class="preview-line">总计 {{preview.totalWorks}} 个番茄钟（{{preview.totalWorkMin}} 分钟）</view>
+        <view class="preview-line">今天完成 · {{today}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="footer">
+    <view wx:if="{{step > (subjectPreset ? 1 : 0)}}" class="btn-ghost" bindtap="prev">上一步</view>
+    <view wx:if="{{step < 1}}" class="btn-primary" bindtap="next">下一步</view>
+    <view wx:else class="btn-primary {{!canSubmit ? 'disabled' : ''}}" bindtap="submit">创建计划</view>
+  </view>
+</view>

@@ -1,0 +1,86 @@
+<view class="container theme-{{subjKey}}" wx:if="{{hw}}">
+  <view class="card hw-info">
+    <view class="hw-title">{{hw.title}}</view>
+    <view class="hw-meta">
+      <text class="tag">{{hw.subject}}</text>
+      <text class="tag {{overdue ? 'tag-warn' : ''}}">{{deadlineLabel}}</text>
+    </view>
+    <view class="muted">共 {{totalWorks}} 个番茄 · 已完成 {{doneWorks}}</view>
+  </view>
+
+  <view wx:if="{{hw.status === 'done' || !currentSlice}}" class="card all-done">
+    <view class="all-done-emoji">🎉</view>
+    <view class="all-done-text">计划已完成</view>
+  </view>
+
+  <view class="card timer-card" wx:else>
+    <view class="timer-type">
+      {{currentSlice.type === 'work' ? '🍅 专注中' : (currentSlice.type === 'long_break' ? '☕ 长休息' : '🧘 短休息')}}
+    </view>
+
+    <view class="timer-circle {{running ? 'is-running' : 'is-idle'}}" bindtap="tapTimer">
+      <view class="timer-time">{{display}}</view>
+      <view class="timer-sub muted">第 {{currentWorkIdx}}/{{totalWorks}} 个番茄</view>
+      <view wx:if="{{!running}}" class="timer-hint">点这里开始</view>
+    </view>
+
+    <view wx:if="{{!running}}" class="big-cta start" bindtap="start">
+      <text class="cta-icon">▶</text>
+      <text class="cta-label">开始计时</text>
+    </view>
+    <view wx:else class="big-cta finish" bindtap="finishEarly">
+      <text class="cta-icon">✓</text>
+      <text class="cta-label">完成</text>
+    </view>
+
+    <view wx:if="{{!running}}" class="secondary-actions">
+      <view class="link-action" bindtap="finishEarly">提前完成</view>
+    </view>
+
+    <view class="bg-tip muted">小程序进入后台超过约 5 分钟会被系统挂起，请保持本页前台运行</view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{activeTab === 'today' ? 'active' : ''}}" bindtap="switchTab" data-v="today">今日</view>
+    <view class="tab {{activeTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-v="all">全部</view>
+    <view class="tab {{activeTab === 'problems' ? 'active' : ''}}" bindtap="switchTab" data-v="problems">问题 ({{hw.problems.length}})</view>
+  </view>
+
+  <block wx:if="{{activeTab !== 'problems'}}">
+    <view wx:for="{{visibleSlices}}" wx:key="idx" class="card slice-item {{item.done ? 'done' : ''}} {{item.skipped ? 'skipped' : ''}} {{currentSlice && item.idx === currentSlice.idx ? 'active' : ''}}">
+      <view class="slice-icon">
+        {{item.type === 'work' ? '🍅' : (item.type === 'long_break' ? '☕' : '🧘')}}
+      </view>
+      <view class="slice-main">
+        <view class="slice-title">
+          {{item.type === 'work' ? '专注' : (item.type === 'long_break' ? '长休息' : '短休息')}} · {{item.minutes}} 分钟
+        </view>
+        <view class="muted">{{item.day}}</view>
+      </view>
+      <view wx:if="{{item.done}}" class="tag tag-done">完成</view>
+      <view wx:elif="{{item.skipped}}" class="tag">已跳过</view>
+      <view wx:elif="{{currentSlice && item.idx === currentSlice.idx}}" class="tag">进行中</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{hw.problems.length === 0}}" class="empty-prob muted">
+      还没有记录的问题
+    </view>
+    <view wx:for="{{hw.problems}}" wx:key="id" class="card problem-item {{item.solved ? 'solved' : ''}}">
+      <view class="problem-content">{{item.content}}</view>
+      <view wx:if="{{item.solved && item.solvedNote}}" class="solved-note">💡 {{item.solvedNote}}</view>
+      <view class="problem-foot">
+        <text class="muted">{{item.timeLabel}}</text>
+        <view class="solve-btn" bindtap="toggleSolve" data-id="{{item.id}}">
+          {{item.solved ? '✓ 已解决' : '标记解决'}}
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="bottom-actions">
+    <view class="btn-ghost" bindtap="addProblem">📝 记录问题</view>
+    <view class="btn-ghost danger" bindtap="del">删除计划</view>
+  </view>
+</view>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c6ef5"/>
+      <stop offset="100%" stop-color="#748ffc"/>
+    </linearGradient>
+    <radialGradient id="tomGrad" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffa8a8"/>
+      <stop offset="55%" stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#c92a2a"/>
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8ce99a"/>
+      <stop offset="100%" stop-color="#37b24d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="232" ry="232" fill="url(#bgGrad)"/>
+
+  <g fill="#ffffff" opacity="0.18">
+    <circle cx="170" cy="200" r="6"/>
+    <circle cx="860" cy="180" r="5"/>
+    <circle cx="210" cy="860" r="5"/>
+    <circle cx="880" cy="840" r="7"/>
+    <circle cx="120" cy="500" r="4"/>
+    <circle cx="930" cy="540" r="4"/>
+  </g>
+
+  <g transform="translate(0, 24)">
+    <ellipse cx="512" cy="850" rx="240" ry="28" fill="#000000" opacity="0.18"/>
+
+    <circle cx="512" cy="600" r="296" fill="url(#tomGrad)"/>
+
+    <ellipse cx="420" cy="480" rx="78" ry="48" fill="#ffffff" opacity="0.42"/>
+    <ellipse cx="600" cy="700" rx="50" ry="22" fill="#ffffff" opacity="0.18"/>
+
+    <g transform="translate(512, 320)">
+      <path d="M -16 -10 C -90 -60 -110 50 -8 8 Z" fill="url(#leafGrad)"/>
+      <path d="M 16 -10 C 90 -60 110 50 8 8 Z" fill="url(#leafGrad)"/>
+      <path d="M 0 -32 C -36 -90 36 -90 0 -32 Z" fill="#8ce99a"/>
+      <rect x="-14" y="-30" width="28" height="60" rx="14" fill="#2b8a3e"/>
+    </g>
+
+    <path d="M 358 612 L 470 728 L 690 478"
+          stroke="#ffffff"
+          stroke-width="74"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"/>
+  </g>
+</svg>

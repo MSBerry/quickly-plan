@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="card">
+    <view class="muted">遇到什么问题？</view>
+    <textarea class="content"
+              model:value="{{content}}"
+              placeholder="例如：第13题不知道怎么列方程"
+              auto-height
+              maxlength="500"
+              focus="{{true}}" />
+    <view class="char-count muted">{{content.length}} / 500</view>
+  </view>
+
+  <view class="footer">
+    <view class="btn-ghost" bindtap="cancel">取消</view>
+    <view class="btn-primary {{!content ? 'disabled' : ''}}" bindtap="save">保存问题</view>
+  </view>
+</view>

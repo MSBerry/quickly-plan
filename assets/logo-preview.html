@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>一键计划 LOGO 预览 / 导出</title>
+<style>
+  body {
+    margin: 0;
+    padding: 40px;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f6fa;
+    color: #2d3436;
+    text-align: center;
+  }
+  h1 { font-size: 24px; margin-bottom: 8px; }
+  .desc { color: #868e96; margin-bottom: 32px; }
+  .stage {
+    display: inline-block;
+    padding: 32px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+  #logoBox { width: 320px; height: 320px; }
+  #logoBox svg { width: 100%; height: 100%; }
+  .sizes { margin-top: 32px; }
+  .sizes button {
+    margin: 0 8px 12px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 24px;
+    background: #4c6ef5;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .sizes button:hover { background: #364fc7; }
+  .sizes button.alt { background: #fff; color: #4c6ef5; border: 2px solid #4c6ef5; }
+  .preview-grid {
+    margin-top: 40px;
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+  .preview-grid .slot {
+    text-align: center;
+  }
+  .preview-grid img {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: block;
+  }
+  .preview-grid .lbl {
+    margin-top: 8px;
+    color: #868e96;
+    font-size: 13px;
+  }
+  .tip {
+    margin-top: 32px;
+    color: #868e96;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  code {
+    background: #e9ecef;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+  <h1>一键计划 LOGO</h1>
+  <div class="desc">番茄 + 对勾 · 完成的成就感</div>
+
+  <div class="stage">
+    <div id="logoBox"></div>
+  </div>
+
+  <div class="sizes">
+    <button onclick="download(1024)">下载 1024 × 1024 PNG</button>
+    <button onclick="download(512)">下载 512</button>
+    <button onclick="download(256)">下载 256</button>
+    <button onclick="download(144)" class="alt">下载 144（小程序图标尺寸）</button>
+  </div>
+
+  <div class="preview-grid">
+    <div class="slot"><img id="p144" width="48" height="48"/><div class="lbl">48px (tabBar 实际显示)</div></div>
+    <div class="slot"><img id="p72" width="72" height="72"/><div class="lbl">72px</div></div>
+    <div class="slot"><img id="p128" width="128" height="128"/><div class="lbl">128px</div></div>
+    <div class="slot"><img id="p256" width="256" height="256"/><div class="lbl">256px</div></div>
+  </div>
+
+  <div class="tip">
+    把 SVG 直接打开看是矢量预览；点上面按钮可以下载对应尺寸 PNG。<br>
+    小程序 tabBar 图标推荐 <code>81 × 81</code>，分享卡片建议 <code>500 × 400</code>。
+  </div>
+
+<script>
+const SVG_TEXT = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c6ef5"/>
+      <stop offset="100%" stop-color="#748ffc"/>
+    </linearGradient>
+    <radialGradient id="tomGrad" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffa8a8"/>
+      <stop offset="55%" stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#c92a2a"/>
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8ce99a"/>
+      <stop offset="100%" stop-color="#37b24d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="232" ry="232" fill="url(#bgGrad)"/>
+  <g fill="#ffffff" opacity="0.18">
+    <circle cx="170" cy="200" r="6"/>
+    <circle cx="860" cy="180" r="5"/>
+    <circle cx="210" cy="860" r="5"/>
+    <circle cx="880" cy="840" r="7"/>
+    <circle cx="120" cy="500" r="4"/>
+    <circle cx="930" cy="540" r="4"/>
+  </g>
+  <g transform="translate(0, 24)">
+    <ellipse cx="512" cy="850" rx="240" ry="28" fill="#000000" opacity="0.18"/>
+    <circle cx="512" cy="600" r="296" fill="url(#tomGrad)"/>
+    <ellipse cx="420" cy="480" rx="78" ry="48" fill="#ffffff" opacity="0.42"/>
+    <ellipse cx="600" cy="700" rx="50" ry="22" fill="#ffffff" opacity="0.18"/>
+    <g transform="translate(512, 320)">
+      <path d="M -16 -10 C -90 -60 -110 50 -8 8 Z" fill="url(#leafGrad)"/>
+      <path d="M 16 -10 C 90 -60 110 50 8 8 Z" fill="url(#leafGrad)"/>
+      <path d="M 0 -32 C -36 -90 36 -90 0 -32 Z" fill="#8ce99a"/>
+      <rect x="-14" y="-30" width="28" height="60" rx="14" fill="#2b8a3e"/>
+    </g>
+    <path d="M 358 612 L 470 728 L 690 478"
+          stroke="#ffffff"
+          stroke-width="74"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"/>
+  </g>
+</svg>`;
+
+document.getElementById('logoBox').innerHTML = SVG_TEXT;
+
+function svgToDataUrl(text) {
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text);
+}
+
+function renderToCanvas(size) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, size, size);
+      ctx.drawImage(img, 0, 0, size, size);
+      resolve(c);
+    };
+    img.onerror = reject;
+    img.src = svgToDataUrl(SVG_TEXT);
+  });
+}
+
+async function download(size) {
+  const c = await renderToCanvas(size);
+  c.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `logo-${size}.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }, 'image/png');
+}
+
+async function fillThumb(id, size) {
+  const c = await renderToCanvas(size);
+  document.getElementById(id).src = c.toDataURL('image/png');
+}
+
+(async () => {
+  await fillThumb('p144', 144);
+  await fillThumb('p72', 144);
+  await fillThumb('p128', 256);
+  await fillThumb('p256', 512);
+})();
+</script>
+</body>
+</html>

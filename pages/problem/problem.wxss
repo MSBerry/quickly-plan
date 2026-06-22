@@ -1,0 +1,23 @@
+.content {
+  width: 100%;
+  min-height: 200rpx;
+  margin-top: 16rpx;
+  font-size: 30rpx;
+  line-height: 1.6;
+}
+.char-count {
+  text-align: right;
+  margin-top: 8rpx;
+}
+
+.footer {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 32rpx;
+}
+.footer > view {
+  flex: 1;
+}
+.btn-primary.disabled {
+  background: #adb5bd;
+}
